@@ -82,7 +82,7 @@ Keep actual `.env` files and credentials out of version control. The committed `
 
 ## Render deployment
 
-The [Render Blueprint](./render.yaml) creates the backend web service and frontend static site together. It also wires the frontend to the backend URL, so you only need to provide the database connection string.
+The [Render Blueprint](./render.yaml) creates the backend web service and frontend static site together, rewrites frontend routes to support client-side navigation, and wires the frontend to the backend URL. You only need to provide the database connection string.
 
 1. Push this repository, including `render.yaml`, to GitHub.
 2. Create a MongoDB database (for example, on MongoDB Atlas) and make sure its network access rules allow connections from Render. Keep the connection string private.
