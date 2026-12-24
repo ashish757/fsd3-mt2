@@ -118,7 +118,7 @@ function App() {
           fontSize: "0.9rem",
         }}
       >
-        Ashish Raj Singh | Roll Number: &lt;REPLACE_WITH_ROLL_NUMBER&gt;
+        Ashish Raj Singh | Roll Number: 2500320100325
       </footer>
     </div>
   );
