@@ -76,22 +76,12 @@ Keep actual `.env` files and credentials out of version control. The committed `
 
 ## Render deployment
 
-Deploy the backend and frontend as separate Render services.
+The [Render Blueprint](./render.yaml) creates the backend web service and frontend static site together. It also wires the frontend to the backend URL, so you only need to provide the database connection string.
 
-### Backend Web Service
+1. Push this repository, including `render.yaml`, to GitHub.
+2. Create a MongoDB database (for example, on MongoDB Atlas) and make sure its network access rules allow connections from Render. Keep the connection string private.
+3. In Render, choose **New → Blueprint**, connect this repository, and deploy the Blueprint.
+4. When prompted, enter `MONGO_URI` using the MongoDB connection string for the `CampusEventDB` database. Do not commit this value to the repository.
+5. After deployment, open the frontend URL shown in Render. The backend health check is available at `<backend-url>/api/health`.
 
-1. Create a **Web Service** connected to this repository.
-2. Set the **Root Directory** to `backend`.
-3. Set the **Build Command** to `npm install`.
-4. Set the **Start Command** to `npm start`.
-5. Add `MONGO_URI` as an environment variable, using a MongoDB connection string whose database is `CampusEventDB`. Render supplies `PORT` to the service; the backend also defaults to `5000` for local use.
-6. Deploy and verify the service's `/api/health` endpoint.
-
-### Frontend Static Site
-
-1. Create a **Static Site** connected to this repository.
-2. Set the **Root Directory** to `frontend`.
-3. Set the **Build Command** to `npm install && npm run build`.
-4. Set the **Publish Directory** to `dist`.
-5. Add `VITE_API_URL` as a build environment variable. Set it to the deployed backend URL followed by `/api`, for example `https://your-backend.onrender.com/api`.
-6. Deploy the site. If you change the API URL, trigger a new frontend deployment so Vite includes the updated value in the build.
+The Blueprint uses Render's free web-service plan. Free web services can take a little while to wake after inactivity.
