@@ -1,5 +1,11 @@
 # Campus Event Registration System
 
+frontend
+https://fsd3-mt2-1-le5c.onrender.com
+
+backend
+https://fsd3-mt2-ribt.onrender.com/
+
 A full-stack application for managing campus events and registering students. The React frontend communicates with an Express API backed by MongoDB.
 
 ## Project structure
